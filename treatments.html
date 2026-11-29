@@ -12,145 +12,331 @@
   <script defer src="js/config.js"></script>
   <script defer src="js/main.js"></script>
   <style>
-    /* Styling for treatment cards and posters */
-    .service-card {
+    /* Treatment Page Layout Refinement */
+    .treatment-intro {
+      background: linear-gradient(135deg, #fbfdfa 0%, #f4f8f3 60%, #eaf3f8 100%);
+      padding: clamp(48px, 6vw, 76px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .treatment-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 64px);
+    }
+
+    .treatment-intro-copy .breadcrumb {
+      margin-bottom: 16px;
+    }
+
+    .treatment-intro-copy .eyebrow {
+      margin-bottom: 14px;
+    }
+
+    .treatment-intro-copy .display {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.12;
+      margin: 0 0 18px;
+    }
+
+    .treatment-intro-copy .lead {
+      font-size: clamp(15px, 1.3vw, 17px);
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Implant Showcase Image Frame */
+    .treatment-photo {
+      height: auto !important;
+      max-height: none !important;
+      max-width: 520px !important;
+      width: 100% !important;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 48px rgba(23, 43, 58, 0.1);
+      border: 1px solid #e1ede4;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.25s ease;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      margin-right: 0;
     }
 
-    .service-card:hover {
-      background: #fbfdfb;
-      border-color: var(--deep);
-      box-shadow: 0 10px 24px rgba(89, 165, 2, 0.08);
-      transform: translateY(-3px);
+    .treatment-photo img {
+      width: 100%;
+      height: auto !important;
+      max-height: 560px;
+      aspect-ratio: auto !important;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
     }
 
-    .service-card h3 {
-      font-size: 19px;
-      color: var(--ink);
-      margin: 12px 0 10px;
+    .poster-media-link {
+      display: block;
+      cursor: pointer;
     }
 
-    .service-card p {
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .service-card a {
-      margin-top: auto;
-      font-weight: 700;
-      color: var(--deep);
+    .poster-enquire-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 20px;
+      background: #59A502;
+      color: #ffffff !important;
+      font-weight: 700;
+      font-size: 13.5px;
+      border-radius: 10px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      align-self: flex-start;
+      box-shadow: 0 4px 14px rgba(89, 165, 2, 0.25);
+      text-decoration: none;
     }
 
-    /* Treatment Posters Section */
+    .poster-enquire-btn:hover {
+      background: #4a8b02;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(89, 165, 2, 0.35);
+    }
+
+    .poster-enquire-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Posters Section */
     .posters-section {
-      padding: 60px 0 80px;
-      background: #f7faf9;
-      border-top: 1px solid var(--line);
+      padding: clamp(60px, 7vw, 90px) 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head-clean {
+      max-width: 760px;
+      margin-bottom: 40px;
+    }
+
+    .section-head-clean .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-head-clean .display {
+      font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.15;
+      margin: 0 0 14px;
+    }
+
+    .section-head-clean p {
+      font-size: clamp(14px, 1.25vw, 16px);
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0;
     }
 
     .posters-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-      margin-top: 36px;
+      gap: clamp(24px, 4vw, 36px);
     }
 
     .poster-card {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid #e1ebe6;
+      border: 1px solid #e2ebe6;
       box-shadow: 0 12px 32px rgba(23, 43, 58, 0.06);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       display: flex;
       flex-direction: column;
     }
 
     .poster-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow: 0 18px 42px rgba(89, 165, 2, 0.12);
       border-color: var(--deep);
     }
 
     .poster-media {
       position: relative;
-      overflow: hidden;
-      background: #eef3f0;
-      height: 380px;
+      background: #fbfdfa;
+      aspect-ratio: 1 / 1;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 12px;
+      border-bottom: 1px solid #edf3ef;
     }
 
     .poster-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.5s ease;
-    }
-
-    .poster-card:hover .poster-media img {
-      transform: scale(1.04);
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
     }
 
     .poster-badge {
       position: absolute;
-      top: 16px;
-      left: 16px;
-      background: rgba(255, 255, 255, 0.94);
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.95);
       color: var(--deep);
       font-weight: 700;
       font-size: 11px;
       padding: 6px 14px;
       border-radius: 20px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       backdrop-filter: blur(6px);
+      border: 1px solid rgba(89, 165, 2, 0.2);
     }
 
     .poster-caption {
       padding: 24px 28px;
+      background: #ffffff;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: #ffffff;
-      flex: 1;
     }
 
     .poster-caption h3 {
       font-family: var(--display);
-      font-size: 20px;
+      font-size: 21px;
       color: var(--ink);
       margin: 0;
     }
 
     .poster-caption p {
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.6;
       color: var(--muted);
       margin: 0;
     }
 
+    /* 7 Services Grid */
+    .services-section {
+      padding: clamp(64px, 8vw, 100px) 0;
+      background: #f7faf8;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e1ece6;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .service-card:hover {
+      background: #ffffff;
+      border-color: var(--deep);
+      box-shadow: 0 12px 28px rgba(89, 165, 2, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .service-card .service-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--deep);
+      margin-bottom: 14px;
+    }
+
+    .service-card .service-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+    }
+
+    .service-card .service-number {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-family: var(--serif);
+      font-size: 15px;
+      color: #9cb2ab;
+      font-weight: 600;
+    }
+
+    .service-card h3 {
+      font-family: var(--display);
+      font-size: 19px;
+      color: var(--ink);
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .service-card p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .service-card a.enquire-link {
+      margin-top: auto;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .service-card a.enquire-link:hover {
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .service-card.card-wide {
+        grid-column: span 2;
+      }
+    }
+
     @media (max-width: 768px) {
+      .treatment-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .treatment-photo {
+        margin: 0 auto;
+        max-width: 440px !important;
+        width: 100% !important;
+      }
       .posters-grid {
         grid-template-columns: 1fr;
         gap: 24px;
       }
-      .poster-media {
-        height: 280px;
+      .service-grid {
+        grid-template-columns: 1fr;
       }
-      .poster-caption {
-        padding: 20px 22px;
+      .service-card.card-wide {
+        grid-column: auto;
       }
     }
   </style>
@@ -171,6 +357,7 @@
       <a href="about.html">About</a>
       <a href="doctors.html">Our Doctors</a>
       <a href="treatments.html" aria-current="page">Treatments</a>
+      <a href="workshops.html">Workshops</a>
       <a href="gallery.html">Smile Gallery</a>
       <a href="contact.html">Contact</a>
       <a class="btn" href="contact.html">Book an Appointment <span>↗</span></a>
@@ -179,7 +366,7 @@
 </header>
 
 <main class="treatments-page">
-  <!-- Intro Banner -->
+  <!-- Intro Banner with Implants Graphic -->
   <section class="treatment-intro">
     <div class="wrap treatment-intro-grid">
       <div class="treatment-intro-copy">
@@ -190,20 +377,57 @@
         <a class="btn btn-green" href="contact.html">Book a Consultation <span>→</span></a>
       </div>
       <div class="treatment-photo">
-        <img src="images/smile.jpg" alt="Close-up of a healthy smile">
+        <img src="images/implants.jpg" alt="Thinking about Implants - DentisTree clinical education graphic">
+        <a class="poster-enquire-btn" style="margin-top: 14px; width: 100%; justify-content: center;" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20Dental%20Implants%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </div>
-      <div class="treatment-photo-caption">Care that starts with listening.</div>
+    </div>
+  </section>
+
+  <!-- Visual Case Studies & Posters Section: smile_designing.jpeg & noteeth.jpeg -->
+  <section class="posters-section">
+    <div class="wrap">
+      <div class="section-head-clean">
+        <div class="eyebrow">Visual Case Studies &amp; Education</div>
+        <h2 class="display">Transformations &amp; <em>Care in Focus.</em></h2>
+        <p>Take a closer look at our approach to aesthetic harmony, precision tooth replacement, and restorative excellence.</p>
+      </div>
+
+      <div class="posters-grid">
+        <!-- Poster 1: smile_designing.jpeg -->
+        <article class="poster-card">
+          <div class="poster-media">
+            <span class="poster-badge">Aesthetic Dentistry</span>
+            <img src="images/smile_designing.jpeg" alt="Smile Designing in practice at DentisTree" loading="lazy">
+          </div>
+          <div class="poster-caption">
+            <h3>Smile Designing in Practice</h3>
+            <p>Enhancing tooth proportions, symmetry, and shade harmony to bring out your most natural and confident smile.</p>
+            <a class="poster-enquire-btn" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20Smile%20Designing%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </div>
+        </article>
+
+        <!-- Poster 2: noteeth.jpeg -->
+        <article class="poster-card">
+          <div class="poster-media">
+            <span class="poster-badge">Restoration &amp; Replacement</span>
+            <img src="images/noteeth.jpeg" alt="Restorative case assessment at DentisTree" loading="lazy">
+          </div>
+          <div class="poster-caption">
+            <h3>Rebuilding Function &amp; Confidence</h3>
+            <p>From single tooth replacements to full arch rehabilitation, restoring complete oral function with advanced dental implants and bridges.</p>
+            <a class="poster-enquire-btn" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20Tooth%20Replacement%20and%20Implants%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- 7 Treatments Services Grid -->
   <section class="section services-section">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Our Treatments</div>
-          <h2 class="display">Considered care at<br><em>every step.</em></h2>
-        </div>
+      <div class="section-head-clean">
+        <div class="eyebrow">Our Treatments</div>
+        <h2 class="display">Considered care at<br><em>every step.</em></h2>
         <p>From advanced restorative procedures to aesthetic smile designing, explore our comprehensive dental services.</p>
       </div>
 
@@ -222,7 +446,7 @@
             <h3>Root Canal Treatment</h3>
             <p>Root canal treatment is a procedure that helps save a damaged or infected tooth. This treatment relieves pain, eliminates infection, and helps preserve your natural tooth.</p>
           </div>
-          <a href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
+          <a class="enquire-link" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
         </article>
 
         <!-- 2) Dental Implant -->
@@ -239,7 +463,7 @@
             <h3>Dental Implant</h3>
             <p>A dental implant is a natural-looking, comfortable replacement for a missing tooth. It helps you smile, eat, and speak with confidence—just like having your own tooth again. The best part? It replaces the missing tooth without affecting your neighbouring teeth.</p>
           </div>
-          <a href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
+          <a class="enquire-link" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
         </article>
 
         <!-- 3) Clear Aligners -->
@@ -258,7 +482,7 @@
             <h3>Clear Aligners</h3>
             <p>Clear aligners are transparent, removable trays that gradually straighten your teeth and improve your smile. They are a comfortable and nearly invisible alternative to traditional braces. You can remove them while eating, brushing, and flossing, making oral hygiene easier with less restrictions on food.</p>
           </div>
-          <a href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
+          <a class="enquire-link" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
         </article>
 
         <!-- 4) Biomimetic Dentistry -->
@@ -276,7 +500,7 @@
             <p>Biomimetic dentistry is an advanced method of repairing damaged teeth while preserving as much of the natural tooth as possible. It uses tooth-coloured material of highest quality to restore your teeth so they look, feel, and function as naturally as possible. Biomimetic restorations are more stronger and lasts significantly longer than regular fillings.</p>
           </div>
           <div style="display: flex; gap: 12px; align-items: center; margin-top: auto;">
-            <a href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
+            <a class="enquire-link" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
             <a href="biomimetic.html" style="font-size: 12px; color: var(--muted); font-weight: 500;">(Learn More)</a>
           </div>
         </article>
@@ -297,7 +521,7 @@
             <h3>Paediatric Dentistry</h3>
             <p>Pediatric dentistry focuses on the dental care of children and teenagers. It helps keep their teeth and gums healthy through regular check-ups, preventive treatments, and early management of dental problems.</p>
           </div>
-          <a href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
+          <a class="enquire-link" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
         </article>
 
         <!-- 6) Crowns and Bridges -->
@@ -314,11 +538,11 @@
             <h3>Crowns and Bridges</h3>
             <p>A dental crown is a cap placed over a damaged or weak tooth to restore its shape, strength, and appearance.<br><br>A dental bridge is used to replace one or more missing teeth by supporting an artificial tooth with nearby natural teeth or dental implants.</p>
           </div>
-          <a href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
+          <a class="enquire-link" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
         </article>
 
         <!-- 7) Smile designing -->
-        <article class="service-card" style="grid-column: span 2;">
+        <article class="service-card card-wide" style="grid-column: span 2;">
           <div>
             <div class="service-icon">
               <!-- Aesthetic smile icon -->
@@ -332,46 +556,7 @@
             <h3>Smile Designing</h3>
             <p>Smile design is a cosmetic dental treatment that improves the appearance of your smile by enhancing the shape, size, colour, and alignment of your teeth. It helps create a natural, balanced, and attractive smile according to your facial features.</p>
           </div>
-          <a href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Followed by Posters Section: smile_designing.jpeg & noteeth.jpeg -->
-  <section class="posters-section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Visual Case Studies &amp; Education</div>
-          <h2 class="display">Transformations &amp; <em>Care in Focus.</em></h2>
-        </div>
-        <p>Take a closer look at our approach to aesthetic harmony, precision tooth replacement, and restorative excellence.</p>
-      </div>
-
-      <div class="posters-grid">
-        <!-- Poster 1: smile_designing.jpeg -->
-        <article class="poster-card">
-          <div class="poster-media">
-            <span class="poster-badge">Aesthetic Dentistry</span>
-            <img src="images/smile_designing.jpeg" alt="Smile Designing in practice at DentisTree" loading="lazy">
-          </div>
-          <div class="poster-caption">
-            <h3>Smile Designing in Practice</h3>
-            <p>Enhancing tooth proportions, symmetry, and shade harmony to bring out your most natural and confident smile.</p>
-          </div>
-        </article>
-
-        <!-- Poster 2: noteeth.jpeg -->
-        <article class="poster-card">
-          <div class="poster-media">
-            <span class="poster-badge">Restoration &amp; Replacement</span>
-            <img src="images/noteeth.jpeg" alt="Restorative case assessment at DentisTree" loading="lazy">
-          </div>
-          <div class="poster-caption">
-            <h3>Rebuilding Function &amp; Confidence</h3>
-            <p>From single tooth replacements to full arch rehabilitation, restoring complete oral function with advanced dental implants and bridges.</p>
-          </div>
+          <a class="enquire-link" href="https://wa.me/916363312164?text=Hi%2C%20we%20visited%20your%20clinic%20website.%20I%20would%20like%20to%20know%20more%20about%20the%20treatment%20and%20charges." target="_blank" rel="noopener noreferrer">Enquire Now <b>→</b></a>
         </article>
       </div>
     </div>
