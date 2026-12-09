@@ -101,3 +101,63 @@
 @media(max-width:760px){.home-hero:after{width:125px;height:125px;right:0;top:12%;background-size:12px 12px;opacity:.42}}
 
 .home-hero{isolation:isolate;background:radial-gradient(ellipse at 82% 54%,#59A50215 0,transparent 46%),linear-gradient(120deg,#fbfdfb,#fff)}
+
+/* Centered footer watermark */
+.footer-watermark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.footer-watermark a {
+  color: #79b0c9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.footer-watermark a:hover {
+  color: #ffffff;
+}
+
+@media (min-width: 761px) {
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-bottom > *:first-child {
+    flex: 1;
+    text-align: left;
+  }
+  .footer-watermark {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-bottom > *:last-child {
+    flex: 1;
+    text-align: right;
+  }
+}
+
+@media (max-width: 760px) {
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .footer-bottom > *:first-child,
+  .footer-watermark,
+  .footer-bottom > *:last-child {
+    text-align: center;
+    justify-content: center;
+  }
+}
+
